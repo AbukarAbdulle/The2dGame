@@ -1,0 +1,20 @@
+# Compiled output
+bin/
+out/
+*.class
+
+# IDE files
+.idea/
+.vs/
+*.iml
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Java packages
+*.jar
+*.war
+*.ear
+hs_err_pid*
