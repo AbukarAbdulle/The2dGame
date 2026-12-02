@@ -18,3 +18,4 @@ Thumbs.db
 *.war
 *.ear
 hs_err_pid*
+res/font/

@@ -3,8 +3,11 @@ package main;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.FontFormatException;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.InputStream;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 
@@ -15,7 +18,7 @@ public class UI {
     
     GamePanel gp;
     Graphics2D g2;
-    Font x12y16pxMaruMonica_40, x12y16pxMaruMonica_80B;
+    Font maruMonica, x12y16pxMaruMonica_40, x12y16pxMaruMonica_80B;
     BufferedImage heart_full, heart_half, heart_blank;
     public boolean messageOn = false;
     ArrayList<String> message = new ArrayList<>();
@@ -32,8 +35,16 @@ public class UI {
     public UI(GamePanel gp) {
         this.gp = gp;
         
-        x12y16pxMaruMonica_40 = new Font("x12y16pxMaruMonica", Font.PLAIN, 40);
-        x12y16pxMaruMonica_80B = new Font("x12y16pxMaruMonica", Font.BOLD, 80);
+        // FONT AUS DEM RES-ORDNER LADEN
+        try {
+            InputStream is = getClass().getResourceAsStream("/font/x12y16pxMaruMonica.ttf");
+            maruMonica = Font.createFont(Font.TRUETYPE_FONT, is);
+        } catch (FontFormatException | IOException | NullPointerException e) {
+            e.printStackTrace();
+            maruMonica = new Font("Arial", Font.PLAIN, 40);
+        }
+        x12y16pxMaruMonica_40 = maruMonica.deriveFont(Font.PLAIN, 40f);
+        x12y16pxMaruMonica_80B = maruMonica.deriveFont(Font.BOLD, 80f);
         
         //CREATE HUD OBJEKT
         Entity heart = new OBJ_Heart(gp);
@@ -139,7 +150,7 @@ public class UI {
 	            // TEXT
 	            g2.setFont(x12y16pxMaruMonica_80B);
 	            g2.setColor(Color.white);
-	            g2.setFont(new Font("x12y16pxMaruMonica", Font.PLAIN, 40)); // Beispielhafte Schriftart für den Text darunter
+	            g2.setFont(maruMonica.deriveFont(Font.PLAIN, 40f)); // Beispielhafte Schriftart für den Text darunter
 	            text = "You found the hidden Treasure!";
 	            textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
 	            x = gp.screenWidth / 2 - textLength / 2;
@@ -156,7 +167,7 @@ public class UI {
 	            g2.drawString(text, x, y);
 	            
 	            //Play Time
-	            g2.setFont(new Font("x12y16pxMaruMonica", Font.PLAIN, 50));
+	            g2.setFont(maruMonica.deriveFont(Font.PLAIN, 50f));
 	            g2.setColor(Color.white);
 	            text = "Your Time is: " + dFormat.format(playTime) + "!";
 	            textLength = (int) g2.getFontMetrics().getStringBounds(text, g2).getWidth();
@@ -165,7 +176,7 @@ public class UI {
 	            g2.drawString(text, x, y);
 
 	            //PLAY AGAIN
-	            g2.setFont(new Font("x12y16pxMaruMonica", Font.PLAIN, 50)); // Beispielhafte Schriftart für die Optionen
+	            g2.setFont(maruMonica.deriveFont(Font.PLAIN, 50f)); // Beispielhafte Schriftart für die Optionen
 	            text = "Play again";
 	            x = getXforCenteredText(text);
 	            y = gp.screenHeight / 2 + (gp.tileSize * 3);
@@ -470,7 +481,7 @@ public class UI {
     		
     		slotX += slotSize;
     		
-    		if(i == 4 || i == 14) {
+    		if(i % 5 == 4) {
     			slotX = slotXstart;
     			slotY += slotSize;
     			
